@@ -1,17 +1,25 @@
-```
-import cloudflare_v4
 
-cf = cloudflare_v4.Cloudflare('email', 'token', debug)
+#Examples
 
-zone_id = cf.zones.get({ "status": "active", "name": 'bar.com' })[0].get('id')
+There is an example folder with many more coding examples included.
 
-print cf.zones.dns_records.get(zone_id, {
-    "name": 'foo'
-})
-print cf.zones.dns_records.post(zone_id, {
-    "type": 'A',
-    "name": 'baz',
-    "content": '1.3.4.5',
-    "proxied": True
-})
+## A most simple example
+
+This short example prints the name of all your zones and if **IPv6** is enabled for that specific zone.
+
+```python
+#!/usr/bin/env python
+import CloudFlare
+def main():
+	cf = CloudFlare.CloudFlare()
+	zones = cf.zones.get(params={'per_page':50})
+	for zone in zones:
+		zone_name = zone['name']
+		zone_id = zone['id']
+		settings_ipv6 = cf.zones.settings.ipv6.get(zone_id)
+		ipv6_on = settings_ipv6['value']
+		print zone_id, ipv6_on, zone_name
+	exit(0)
+if __name__ == '__main__':
+	main()
 ```
